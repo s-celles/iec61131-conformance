@@ -6,6 +6,13 @@ Notable changes are recorded here following Keep a Changelog.
 
 ### Changed
 
+- IronPLC: the harness reads and writes variables by name and value
+  through IronPLC's `ironplc-vm-variables` crate (ironplc#2753) instead of
+  encoding VM slots and parsing string headers itself (findings #19). The
+  results are unchanged.
+- Updated IronPLC to `f94e8e7` (0.259.0 and four commits) and refreshed
+  its evidence: `data/array_2d` now passes (ironplc#2751, findings #22),
+  so IronPLC passes 88 of the 99 conformant tests.
 - Updated IronPLC to `cc3768e`, matiec to `dd35fae` and STruC++ to
   `225c93e`, RuSTy to `1c4371b`, truST to `a41c95a` and rk to `84b343d`;
   refreshed their full-suite evidence and comparison. The rk harness now

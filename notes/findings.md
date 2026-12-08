@@ -2,7 +2,8 @@
 
 These observations were recorded on IronPLC 6e40df2 (0.252.0) unless
 otherwise stated. On cc3768e (0.259.0), the full suite was rerun with the
-ed.3 dialect; current outputs are in `notes/evidence/ironplc-run.txt`. A
+ed.3 dialect, and again on f94e8e7 (0.259.0 and four commits); current
+outputs are in `notes/evidence/ironplc-run.txt`. A
 passing reproducer shows that the observed case no longer fails, but does
 not by itself establish the cause or scope of a fix.
 
@@ -275,7 +276,14 @@ Reported: https://github.com/ironplc/ironplc/issues/2549
   priority order (`vm.rs`, `run_round`), so #1613 is the only gap for
   `two_periods`, `priority_order` and `global_exchange`.
 
-## 19. (Limitation) No API to write a STRING from outside the VM
+## 19. (Resolved at f94e8e7) No API to write a STRING from outside the VM
+
+**f94e8e7 update:** IronPLC's `ironplc-vm-variables` crate
+(https://github.com/ironplc/ironplc/pull/2753) reads and writes program
+variables and globals by name and value, STRING and WSTRING included, and
+the harness now reads and writes every variable through it. SPEC.md
+version 1 still allows STRING outputs only, so no test gives a string
+input yet. The description below is historical.
 
 - `VmRunning` offers `write_variable_raw` for scalar slots and a read-only
   `data_region()`; a string's content lives in the data region at the
@@ -313,7 +321,12 @@ Reported: https://github.com/ironplc/ironplc/issues/2549
   same `VAR_IN_OUT` on a FUNCTION (`SWAP`, and `TICK` in
   `undefined/short_circuit.st`) compiles and runs.
 
-## 22. (Limitation) Array initialisers with structured elements
+## 22. (Resolved at f94e8e7) Array initialisers with structured elements
+
+**f94e8e7 update:** `data/array_2d` passes too: an array initialiser may
+now be an element of an array initialiser
+(https://github.com/ironplc/ironplc/pull/2751). The description below is
+historical.
 
 **0.259.0 update:** `data/array_of_struct` passes, but `data/array_2d`
 still fails on the nested array initialiser. This finding is only partially
